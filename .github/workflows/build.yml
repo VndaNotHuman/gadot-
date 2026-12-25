@@ -34,7 +34,17 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
-          mkdir -v -p build
+          mkdir -v -p build ~/.config/godot
+          JAVA_PATH=$(dirname $(dirname $(readlink -f $(which java))))
+          echo "Java ada di: $JAVA_PATH"
+          echo "Android SDK ada di: $ANDROID_HOME"
+          cat > ~/.config/godot/editor_settings-4.3.tres <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_PATH"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          EOF
           godot --headless --verbose --export-debug "Android" build/pickup.apk
 
       - name: Upload APK
